@@ -64,54 +64,65 @@
                                     </button>
                                 </td>
                             </tr>
-
-                            <!-- Modal for each response -->
-                            <div class="modal fade" id="responseModal{{ $response->id }}" tabindex="-1">
-                                <div class="modal-dialog modal-lg">
-                                    <div class="modal-content">
-                                        <div class="modal-header bg-primary text-white">
-                                            <h5 class="modal-title">
-                                                <i class="fas fa-file-alt"></i> Response Details
-                                            </h5>
-                                            <button type="button" class="btn-close btn-close-white" 
-                                                    data-bs-dismiss="modal"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <div class="mb-3">
-                                                <strong>Submitted by:</strong> {{ $response->user_id }}<br>
-                                                <strong>Date:</strong> {{ $response->created_at->format('F d, Y h:i A') }}
-                                            </div>
-                                            <hr>
-                                            <table class="table table-bordered">
-                                                <thead class="table-light">
-                                                    <tr>
-                                                        <th width="40%">Field Name</th>
-                                                        <th>Value</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    @foreach($response->values as $value)
-                                                        <tr>
-                                                            <td><strong>{{ $value->field->label }}</strong></td>
-                                                            <td>{{ $value->value ?: '(No value)' }}</td>
-                                                        </tr>
-                                                    @endforeach
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                                Close
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                         @endforeach
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
+
+    <!-- All Modals Outside the Table -->
+    @foreach($responses as $response)
+        <div class="modal fade" id="responseModal{{ $response->id }}" tabindex="-1" aria-labelledby="modalLabel{{ $response->id }}" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title" id="modalLabel{{ $response->id }}">
+                            <i class="fas fa-file-alt"></i> Response Details
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="alert alert-light border">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <strong><i class="fas fa-user"></i> Submitted by:</strong><br>
+                                    {{ $response->user_id }}
+                                </div>
+                                <div class="col-md-6 text-md-end">
+                                    <strong><i class="fas fa-calendar"></i> Date:</strong><br>
+                                    {{ $response->created_at->format('F d, Y h:i A') }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th width="40%">Field Name</th>
+                                        <th>Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($response->values as $value)
+                                        <tr>
+                                            <td><strong>{{ $value->field->label }}</strong></td>
+                                            <td>{{ $value->value ?: '(No value)' }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fas fa-times"></i> Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endforeach
 @endif
 @endsection
